@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les soupes de Framboo — Recettes d'hiver 2026</title>
+  <meta name="description" content="Tous les jeudis midi, Framboo nous fait de la soupe. Pour les fêtes, elle partage ses 9 recettes maison et de saison.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HERO : logo + légumes flottants ============ -->
+<header class="hero">
+  <div class="veg veg--far" data-speed=".35" style="--x:-4%;--y:8%;--w:16vw;--r:-14deg;--d:9s"><img src="img/legumes/chou.webp" alt=""></div>
+  <div class="veg" data-speed=".12" style="--x:13%;--y:6%;--w:4.6vw;--r:28deg;--d:6s"><img src="img/legumes/carotte.webp" alt=""></div>
+  <div class="veg" data-speed="-.08" style="--x:39%;--y:9%;--w:1.8vw;--d:5s"><img src="img/legumes/poivre.webp" alt=""></div>
+  <div class="veg veg--near" data-speed="-.25" style="--x:76%;--y:5%;--w:12vw;--r:8deg;--d:8s"><img src="img/legumes/tomate.webp" alt=""></div>
+  <div class="veg veg--far" data-speed=".4" style="--x:91%;--y:30%;--w:10vw;--r:-10deg;--d:10s"><img src="img/legumes/radis-noir.webp" alt=""></div>
+  <div class="veg veg--desktop" data-speed=".1" style="--x:12%;--y:38%;--w:8vw;--r:-30deg;--d:6.5s"><img src="img/legumes/persil.webp" alt=""></div>
+  <div class="veg veg--desktop" data-speed=".15" style="--x:80%;--y:42%;--w:7vw;--r:20deg;--d:8.5s"><img src="img/legumes/epinard.webp" alt=""></div>
+  <div class="veg veg--near" data-speed="-.3" style="--x:3%;--y:60%;--w:16vw;--r:-6deg;--d:9.5s"><img src="img/legumes/potimarron.webp" alt=""></div>
+  <div class="veg" data-speed=".05" style="--x:23%;--y:66%;--w:1.6vw;--d:5.5s"><img src="img/legumes/baie.webp" alt=""></div>
+  <div class="veg" data-speed=".22" style="--x:14%;--y:84%;--w:8vw;--r:-16deg;--d:7s"><img src="img/legumes/brocoli.webp" alt=""></div>
+  <div class="veg veg--near" data-speed="-.2" style="--x:81%;--y:62%;--w:13vw;--r:-12deg;--d:7.8s"><img src="img/legumes/oignon.webp" alt=""></div>
+
+  <h1 class="hero__logo">
+    <img src="img/logo-boo.svg" alt="Les soupes de Framboo" width="300" height="254">
+  </h1>
+  <a class="btn btn--jaune hero__cue" href="#recette-1">Slurp</a>
+</header>
+
+<main>
+<!-- ============ INTRO : Françoise (titre + trio de photos) ============ -->
+<section class="intro" id="intro">
+  <img class="ph ph--left" data-speed="-.12" src="img/photos/GD1A7216.webp" alt="Françoise coupe poireaux, carottes et pommes de terre" width="640" height="960" loading="lazy">
+  <img class="ph ph--right" data-speed=".1" src="img/photos/GD1A7316.webp" alt="Les légumes coupés versés dans la marmite" width="640" height="960" loading="lazy">
+
+  <h2 class="display reveal"><span class="outline">Framboo,</span> c'est Françoise.</h2>
+  <p class="intro__lead reveal">C’est un pilier de l'équipe qui a du caractère, un sens de l'organisation redoutable et une générosité qui ne se négocie pas.</p>
+  <img class="ph ph--wide reveal" src="img/photos/GD1A7298.webp" alt="Françoise prépare les légumes de la soupe" width="1440" height="960" loading="lazy">
+</section>
+
+<!-- ============ MANIFESTE : la soupe du jeudi ============ -->
+<section class="manifesto">
+  <div class="veg veg--far" data-speed=".25" style="--x:2%;--y:6%;--w:11vw;--r:-20deg;--d:9s"><img src="img/legumes/laurier.webp" alt=""></div>
+  <div class="veg" data-speed="-.15" style="--x:85%;--y:14%;--w:7vw;--r:16deg;--d:7s"><img src="img/legumes/persil-2.webp" alt=""></div>
+  <div class="veg" data-speed=".1" style="--x:7%;--y:62%;--w:8vw;--r:30deg;--d:8s"><img src="img/legumes/epinard-2.webp" alt=""></div>
+  <div class="veg veg--far" data-speed=".3" style="--x:85%;--y:64%;--w:12vw;--r:-8deg;--d:10s"><img src="img/legumes/pomme-de-terre.webp" alt=""></div>
+
+  <p class="manifesto__lead reveal">Elle a aussi une manière bien à elle de prendre soin de nous.</p>
+  <p class="display display--dark reveal"><span class="outline">Tous les jeudis midi,</span> elle nous fait de la soupe.</p>
+  <p class="manifesto__sub reveal">Maison, de saison <em>(et parfois surprenante)</em>.</p>
+  <p class="manifesto__end reveal">Pour les fêtes, elle a accepté de partager ses recettes.<br>
+    <mark>Testées et approuvées en 2026</mark>, à vous d'en profiter pendant les vacances et la nouvelle année à venir !</p>
+</section>
+
+<!-- ============ RECETTES : cartes empilées au scroll ============ -->
+<section class="recipes" id="recettes">
+  <div class="veg veg--far" data-speed=".2" style="--x:3%;--y:12%;--w:13vw;--r:-18deg;--d:9s"><img src="img/legumes/poivron-vert.webp" alt=""></div>
+  <div class="veg" data-speed="-.1" style="--x:83%;--y:20%;--w:14vw;--r:10deg;--d:8s"><img src="img/legumes/courgette-ronde.webp" alt=""></div>
+  <div class="veg" data-speed=".15" style="--x:8%;--y:42%;--w:11vw;--r:12deg;--d:7.5s"><img src="img/legumes/betterave.webp" alt=""></div>
+  <div class="veg veg--far" data-speed=".3" style="--x:86%;--y:50%;--w:9vw;--r:-22deg;--d:9.5s"><img src="img/legumes/aubergine.webp" alt=""></div>
+  <div class="veg" data-speed="-.12" style="--x:4%;--y:72%;--w:13vw;--r:-28deg;--d:8.5s"><img src="img/legumes/courgette.webp" alt=""></div>
+  <div class="veg" data-speed=".18" style="--x:85%;--y:80%;--w:6vw;--r:24deg;--d:6.5s"><img src="img/legumes/concombre.webp" alt=""></div>
+
+  <h2 class="display display--dark recipes__title reveal"><span class="outline">Les</span> recettes</h2>
+
+  <div class="stack">
+
+    <article class="card" id="recette-1" style="--i:0;--soup:#C8502E">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">01</span><span class="card__label">Minestrone au chorizo</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/tomate.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Minestrone au chorizo et aux haricots de Soissons</h3>
+            <p>Généreuse et colorée, c'est une soupe qui ne manque pas de caractère !</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>1 chorizo</li>
+              <li>5 carottes</li>
+              <li>3 navets</li>
+              <li>2 courgettes</li>
+              <li>1 poireau</li>
+              <li>2 oignons</li>
+              <li>1 gousse d'ail (facultative)</li>
+              <li>200 g de haricots de Soissons cuits</li>
+              <li>1 boîte de tomates pelées concassées</li>
+              <li>1 cube de bouillon de poule</li>
+              <li>1 cube de bouillon de légumes</li>
+              <li>1,5 l d'eau</li>
+              <li>Huile d'olive et parmesan</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Pelez et émincez les oignons et l'ail. Faites-les revenir dans l'huile d'olive avec le chorizo coupé en rondelles.</li>
+              <li>Ajoutez le poireau émincé, les carottes et les navets coupés en morceaux. Laissez revenir quelques minutes à feu moyen.</li>
+              <li>Versez l'eau, ajoutez les cubes de bouillon et les tomates. Portez à ébullition et laissez cuire 20 minutes.</li>
+              <li>Ajoutez les haricots préalablement cuits et les courgettes coupées en dés. Poursuivez la cuisson une dizaine de minutes.</li>
+              <li>Goûtez, rectifiez l'assaisonnement et servez avec quelques copeaux de parmesan.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Difficile de trouver des haricots de Soissons ? Remplacez-les par de gros haricots blancs. Et pour une version sans ail, essayez les pipes piquantes des Salaisons d'Aubel. Merci de ne pas ébruiter l'idée : les chefs ont tous des secrets qu'ils préservent.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:1;--soup:#A9B75A">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">02</span><span class="card__label">Poireaux &amp; courgette</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/courgette.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Soupe de poireaux et courgette aux croûtons dorés</h3>
+            <p>Aux légumes traditionnels avec une petite touche de gourmandise qui croustille.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>2 poireaux</li>
+              <li>1 courgette</li>
+              <li>1 oignon</li>
+              <li>2 carottes</li>
+              <li>1 cube de bouillon de poule</li>
+              <li>1 cube de bouillon de légumes</li>
+              <li>1 l d'eau</li>
+              <li>3 tranches de pain rassis</li>
+              <li>Beurre, sel et poivre</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Faites revenir l'oignon émincé dans le beurre.</li>
+              <li>Ajoutez les poireaux lavés et émincés, puis les carottes pelées et coupées en rondelles.</li>
+              <li>Versez l'eau, ajoutez les cubes de bouillon et portez à ébullition à couvert.</li>
+              <li>Ajoutez la courgette coupée en dés et laissez cuire encore 15 minutes.</li>
+              <li>Pendant ce temps, coupez le pain en petits cubes. Faites-les dorer à la poêle dans environ 100 g de beurre pendant 5 minutes à feu moyen à vif, puis poursuivez à feu très doux en remuant régulièrement.</li>
+              <li>Mixez la soupe, rectifiez l'assaisonnement et servez avec les croûtons dorés.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Ne jetez plus votre pain rassis ! Avec un peu de beurre, quelques minutes de patience et une cuisson tout en douceur, il apportera du croustillant à votre soupe.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:2;--soup:#E3C58A">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">03</span><span class="card__label">Oignons, pommes &amp; lardons</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/oignon.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Soupe d'oignons aux pommes et lardons fumés</h3>
+            <p>Une rencontre inattendue entre le sucré et le salé. Parce que la créativité, c'est aussi oser les associations.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>5 oignons</li>
+              <li>3 pommes Jonagold</li>
+              <li>1 grosse pomme de terre</li>
+              <li>1 petit paquet de lardons fumés</li>
+              <li>3 cubes de bouillon de poule</li>
+              <li>1,5 l d'eau</li>
+              <li>Beurre, sel et poivre noir</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Pelez les oignons, les pommes et la pomme de terre. Coupez-les grossièrement en réservant quelques petits dés de pomme pour la garniture.</li>
+              <li>Faites revenir les oignons dans le beurre jusqu'à ce qu'ils deviennent translucides.</li>
+              <li>Ajoutez les morceaux de pomme et de pomme de terre, l'eau et les cubes de bouillon. Portez à ébullition et laissez mijoter 15 minutes.</li>
+              <li>Pendant ce temps, faites dorer les dés de pomme dans un peu de beurre pendant 2 à 3 minutes. Faites également revenir les lardons à la poêle.</li>
+              <li>Mixez la soupe, salez et poivrez.</li>
+              <li>Servez en garnissant chaque bol de dés de pomme dorés et de quelques lardons fumés.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Gardez quelques morceaux de pomme pour la garniture. Leur douceur contraste à merveille avec le caractère fumé des lardons.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:3;--soup:#E8742A">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">04</span><span class="card__label">Patate douce &amp; poivron</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/poivron-rouge.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Velouté de patate douce, carottes et poivron rouge</h3>
+            <p>De la douceur, une belle couleur et une pointe de piquant pour réveiller les esprits.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>1 grosse patate douce</li>
+              <li>2 carottes</li>
+              <li>2 oignons rouges</li>
+              <li>1 poivron rouge</li>
+              <li>3 gousses d'ail (facultatives)</li>
+              <li>2 cubes de bouillon de légumes</li>
+              <li>750 ml à 1 l d'eau</li>
+              <li>Huile d'olive</li>
+              <li>Poivre de Cayenne</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Nettoyez les légumes. Émincez les oignons, hachez l'ail et coupez la patate douce, les carottes et le poivron en morceaux.</li>
+              <li>Faites revenir les oignons et l'ail à feu doux dans l'huile d'olive.</li>
+              <li>Ajoutez les légumes et poursuivez la cuisson quelques minutes à feu moyen à vif, en remuant régulièrement.</li>
+              <li>Versez l'eau et ajoutez les cubes de bouillon. Portez à ébullition, puis laissez mijoter à couvert durant au moins 20 minutes, jusqu'à ce que les légumes soient tendres.</li>
+              <li>Mixez et relevez le tout avec du poivre de Cayenne, selon vos envies.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Au moment de servir, ajoutez un fin filet de votre meilleure huile d'olive. Et pour les amateurs de sensations fortes, une petite pincée supplémentaire de poivre de Cayenne !</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:4;--soup:#E9962F">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">05</span><span class="card__label">Potimarron asiatique</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/potimarron.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Velouté de potimarron aux saveurs asiatiques</h3>
+            <p>Une invitation au voyage, sans quitter la chaleur de sa cuisine.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>1 kg de potimarron</li>
+              <li>1 pomme de terre</li>
+              <li>1 tige de citronnelle</li>
+              <li>2 gousses d'ail</li>
+              <li>2 cubes de bouillon de légumes</li>
+              <li>Coriandre, cumin, gingembre et curry</li>
+              <li>Huile d'olive</li>
+              <li>Lait de coco (facultatif)</li>
+              <li>Eau</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Lavez le potimarron, retirez les graines et coupez-le en morceaux sans l'éplucher. Pelez et coupez la pomme de terre.</li>
+              <li>Faites revenir l'ail finement haché dans un peu d'huile d'olive.</li>
+              <li>Ajoutez les légumes, la citronnelle, la coriandre, le cumin, le gingembre, l'eau et les cubes de bouillon.</li>
+              <li>Laissez cuire 20 minutes.</li>
+              <li>Retirez la citronnelle avant de mixer. Ajoutez un peu d'eau si nécessaire et assaisonnez de curry selon vos goûts.</li>
+              <li>Pour une texture encore plus onctueuse, ajoutez un peu de lait de coco.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Avec ou sans lait de coco ? À vous de choisir ! Framboo vous assure que cette soupe est déjà délicieuse au naturel.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:5;--soup:#EED07A">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">06</span><span class="card__label">Panais &amp; betterave jaune</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/betterave.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Soupe de panais, betterave jaune et pomme verte</h3>
+            <p>Des ingrédients qui sortent de l'ordinaire pour une soupe… extraordinaires !</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>500 g de panais</li>
+              <li>1 betterave jaune</li>
+              <li>1 poireau</li>
+              <li>1 oignon</li>
+              <li>1 gousse d'ail</li>
+              <li>1 pomme verte</li>
+              <li>1 morceau de gingembre frais (environ 1 cm)</li>
+              <li>2 cubes de bouillon de légumes</li>
+              <li>1,5 l d'eau</li>
+              <li>Huile d'olive, sel et poivre</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Nettoyez et préparez les légumes et la pomme. Coupez-les en morceaux.</li>
+              <li>Émincez l'oignon et l'ail, puis hachez finement le gingembre.</li>
+              <li>Faites revenir l'oignon, l'ail, le gingembre et le poireau dans l'huile d'olive à feu doux.</li>
+              <li>Ajoutez le panais, la betterave et la pomme. Laissez revenir 5 minutes à feu moyen à vif en remuant régulièrement.</li>
+              <li>Versez l'eau, ajoutez les cubes de bouillon et portez à ébullition. Laissez cuire 20 minutes à couvert et à feu doux.</li>
+              <li>Mixez, goûtez et rectifiez l'assaisonnement avant de servir.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>La pomme verte apporte une légère touche acidulée qui équilibre la douceur des légumes. Une association surprenante qui mérite d'être essayée !</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:6;--soup:#6E9A3C">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">07</span><span class="card__label">Cresson à la crème</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/epinard.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Velouté de cresson à la crème</h3>
+            <p>Un grand classique qui fait du bien. Et la preuve qu'il ne faut pas toujours réinventer les recettes d'antan.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>1 botte de cresson</li>
+              <li>4 pommes de terre moyennes</li>
+              <li>2 échalotes</li>
+              <li>1 branche de thym</li>
+              <li>1 cube de bouillon de poule</li>
+              <li>1 cube de bouillon de légumes</li>
+              <li>250 ml de crème épaisse</li>
+              <li>Beurre, sel et poivre</li>
+              <li>Eau</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Lavez le cresson et retirez les tiges les plus épaisses. Pelez les pommes de terre et coupez-les en cubes.</li>
+              <li>Faites revenir les échalotes hachées et le thym dans le beurre pendant 2 à 3 minutes.</li>
+              <li>Ajoutez le cresson et les pommes de terre. Laissez le cresson ramollir.</li>
+              <li>Ajoutez les cubes de bouillon et suffisamment d'eau pour recouvrir les légumes d'environ 2 cm.</li>
+              <li>Laissez cuire jusqu'à ce que les pommes de terre soient bien tendres. Réservez un peu de bouillon et retirez la branche de thym avant de mixer.</li>
+              <li>Ajustez la consistance avec le bouillon réservé, incorporez la crème et rectifiez l'assaisonnement.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Prélevez un peu de bouillon avant de mixer. Vous pourrez ensuite ajuster la consistance de votre velouté exactement comme vous l'aimez.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:7;--soup:#E0892F">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">08</span><span class="card__label">Lentilles corail</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/piment.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Soupe de lentilles corail à l'indienne</h3>
+            <p>Un concentré de saveurs et d'épices pour mettre un peu de soleil au cœur de l'hiver.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>250 g de lentilles corail</li>
+              <li>2 tomates</li>
+              <li>1 oignon</li>
+              <li>2 oignons nouveaux</li>
+              <li>3 cm de gingembre frais</li>
+              <li>2 gousses d'ail (facultatives)</li>
+              <li>2 cuillères à soupe de curry</li>
+              <li>30 g de beurre</li>
+              <li>8 brins de coriandre</li>
+              <li>750 ml d'eau</li>
+              <li>Sel et poivre</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Faites fondre le beurre dans une casserole et faites-y dorer l'oignon haché avec le gingembre râpé.</li>
+              <li>Ajoutez le curry et laissez chauffer une minute à feu vif.</li>
+              <li>Pelez, épépinez et concassez les tomates. Ajoutez-les avec l'ail pressé, la moitié de la coriandre ciselée, le sel et le poivre.</li>
+              <li>Rincez les lentilles, versez-les dans la casserole et ajoutez l'eau. Portez à ébullition et laissez cuire 30 minutes à feu doux.</li>
+              <li>Servez bien chaud, parsemé d'oignons nouveaux finement émincés et de coriandre fraîche.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>En dehors de la saison des tomates, préférez des tomates pelées concassées. Et si vous n'aimez pas l'ail, une touche de piment fera parfaitement l'affaire.</p>
+        </aside>
+      </div>
+    </article>
+
+    <article class="card" style="--i:8;--soup:#EFD9A8">
+      <div class="card__in">
+        <div class="card__tab"><span class="card__num">09</span><span class="card__label">Navets &amp; patate douce</span></div>
+        <div class="card__body">
+          <div class="bowl" aria-hidden="true"><img src="img/legumes/pomme-de-terre.webp" alt="" loading="lazy"></div>
+          <div class="card__text">
+            <h3>Velouté de navets et patate douce, chips de pancetta et croûtons</h3>
+            <p>Une soupe tout en douceur, avec juste ce qu'il faut de croquant pour les plus gourmands.</p>
+            <button class="btn card__btn" type="button">Voir la recette</button>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-full" hidden>
+        <div class="recipe__cols">
+          <section>
+            <h4>Dans votre panier</h4>
+            <ul>
+              <li>4 navets</li>
+              <li>1 patate douce</li>
+              <li>2 à 3 pommes de terre</li>
+              <li>1 oignon</li>
+              <li>100 à 150 g de crème épaisse</li>
+              <li>1 cube de bouillon de poule</li>
+              <li>1 cube de bouillon de légumes</li>
+              <li>Quelques tranches de pancetta</li>
+              <li>Pain rassis</li>
+              <li>Beurre, sel et poivre</li>
+              <li>Eau</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Aux fourneaux</h4>
+            <ol>
+              <li>Faites revenir l'oignon émincé dans le beurre.</li>
+              <li>Ajoutez les légumes pelés et coupés en morceaux. Laissez cuire à couvert pendant au moins 10 minutes à feu doux, en remuant régulièrement.</li>
+              <li>Couvrez d'eau, ajoutez les cubes de bouillon et portez à ébullition.</li>
+              <li>Lorsque les légumes sont bien tendres, mixez. Ajustez la consistance avec un peu d'eau si nécessaire, puis incorporez la crème.</li>
+              <li>Pendant la cuisson de la soupe, faites dorer les croûtons de pain dans du beurre à feu doux. Réservez-les.</li>
+              <li>Dans la même poêle, faites griller les tranches de pancetta jusqu'à ce qu'elles deviennent croustillantes. Faites ensuite revenir brièvement les croûtons dans la graisse de cuisson de la pancetta.</li>
+              <li>Rectifiez l'assaisonnement et servez avec les croûtons et une chips de pancetta par bol.</li>
+            </ol>
+          </section>
+        </div>
+        <aside class="tip">
+          <h4>Le petit plus de Framboo</h4>
+          <p>Une seule chips de pancetta par bol ! C'est Framboo qui le dit… La pancetta apporte déjà suffisamment de saveur salée à votre soupe.</p>
+        </aside>
+      </div>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Bon appétit !</p>
+  <p><a class="foot__brand" href="https://www.cible.be"><img src="img/cible.png" alt="CIBLE" width="48" height="47"></a></p>
+</footer>
+
+<!-- Bords légèrement irréguliers, comme le trait du logo (les aplats restent unis) : utilisé par style.css -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wobble" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    <!-- lissage : flou puis contour resserré, pour un bord souple et non crénelé -->
+    <feGaussianBlur stdDeviation="1.2"/>
+    <feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.5"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<!-- Fenêtre recette (remplie par main.js) -->
+<dialog class="recipe" aria-labelledby="recipe-title">
+  <div class="recipe__head">
+    <div>
+      <h2 id="recipe-title"></h2>
+      <p></p>
+    </div>
+    <form method="dialog"><button class="recipe__close" aria-label="Fermer la recette">×</button></form>
+  </div>
+  <div class="recipe__content"></div>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>
