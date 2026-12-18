@@ -223,7 +223,8 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   display: grid;
   grid-template-columns: calc(var(--body) * .72) 1fr;
   align-items: center;
-  gap: clamp(16px, 3vw, 32px);
+  --gap: clamp(16px, 3vw, 32px); /* borne aussi le débordement des légumes (.bowl img) */
+  gap: var(--gap);
   padding: 0 clamp(18px, 3vw, 32px);
   color: var(--gris);
 }
@@ -264,7 +265,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   width: 52%;
   height: 52%;
   object-fit: contain; /* les légumes longs (piment, carotte) restent dans le cadre */
-  right: -16%;
+  right: calc(var(--gap) * -.75); /* dépasse du bol sans entrer dans la colonne de texte */
   bottom: -10%;
 }
 
