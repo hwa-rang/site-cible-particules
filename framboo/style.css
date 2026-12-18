@@ -1,0 +1,453 @@
+/* Les soupes de Framboo — palette noir, rose, vert, jaune, crème (les illustrations gardent leurs couleurs) */
+/* Police des titres. Ses lettres accentuées (À Ç É È Ê Ô…), « » et … sont vides dans ce fichier :
+   main.js recompose les accents des titres (.acc) ; unicode-range envoie tout autre caractère absent
+   vers la police de secours, plutôt que d'afficher un blanc. */
+@font-face {
+  font-family: "Wobbly Wonky";
+  src: url("fonts/WobblyWonky-Regular.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+0020-007E, U+0152-0153, U+2018-2019;
+}
+:root {
+  --gris: #121416; /* fond du site et texte foncé */
+  --olive: #35523E; /* vert : texte et aplats sur fond crème */
+  --rose: #F374AE; /* sur fond sombre : contour des grands titres, « Bon appétit ! » */
+  --biscuit: #F1DABF; /* crème : surfaces claires, titres et paragraphes sur fond foncé */
+  --jaune: #E6AF2E; /* onglets et bandeau des recettes (texte foncé dessus), comme le logo */
+
+  /* pile de cartes : tout dépend de la hauteur d'écran pour que les 9 tiennent */
+  --tab: clamp(32px, 5.2vh, 46px);
+  --top0: clamp(64px, 11vh, 100px);
+  --body: clamp(220px, calc(100svh - var(--top0) - 9 * var(--tab) - 32px), 360px); /* toute la hauteur libre sous les 9 onglets */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--gris);
+  color: var(--biscuit);
+  font-family: "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+
+/* ---------- Légumes flottants ---------- */
+.veg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  z-index: 1;
+  pointer-events: none;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--r, 0deg));
+  will-change: transform;
+}
+.veg img {
+  width: 100%;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .45));
+  animation: float var(--d, 7s) ease-in-out infinite alternate;
+}
+.veg--far { z-index: 0; filter: blur(4px); opacity: .8; }
+.veg--near { z-index: 3; }
+@keyframes float {
+  from { transform: translateY(-12px) rotate(-4deg); }
+  to   { transform: translateY(12px) rotate(4deg); }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+.hero__logo {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: min(640px, 84vw, 70svh); /* 70svh : le logo (~0,85 de haut pour 1 de large) laisse la place au bouton rond */
+  animation: pop .9s cubic-bezier(.2, .9, .3, 1.3) both;
+}
+.hero__logo img { width: 100%; height: auto; }
+.hero__cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+}
+@keyframes pop { from { opacity: 0; scale: .7; } }
+
+/* ---------- Grands titres condensés, mi-contour mi-plein (façon Buck's) ---------- */
+.display {
+  --stroke: var(--gris);
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: "Wobbly Wonky", "Arial Black", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(48px, 8.4vw, 128px);
+  line-height: .95;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--gris);
+}
+.display--dark { --stroke: var(--rose); color: var(--biscuit); }
+.display .outline { color: transparent; -webkit-text-stroke: max(1.5px, .016em) var(--stroke); }
+
+/* ---------- Intro : feuille biscuit + trio de photos (façon JohnnyPep) ---------- */
+.intro {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: clamp(72px, 12vh, 140px) 20px;
+  border-radius: clamp(24px, 4vw, 56px);
+  background: var(--biscuit);
+  color: var(--gris);
+  text-align: center;
+}
+.intro__lead {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 28px auto clamp(40px, 7vh, 64px);
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ph { display: block; height: auto; object-fit: cover; background: #fff; border-radius: 12px; box-shadow: 0 20px 40px color-mix(in srgb, var(--gris) 12%, transparent); }
+.ph--wide { width: min(720px, 56vw); aspect-ratio: 3 / 2; margin: 0 auto; }
+.ph--left, .ph--right { position: absolute; width: 16vw; aspect-ratio: 2 / 3; transform: translateY(var(--py, 0px)); }
+.ph--left { left: -3vw; top: 36%; }
+.ph--right { right: -3vw; top: 23%; } /* sous la 1re ligne du titre, plus large en Wobbly Wonky */
+
+/* ---------- Manifeste : la soupe du jeudi ---------- */
+.manifesto {
+  position: relative;
+  padding: clamp(90px, 16vh, 180px) 20px clamp(60px, 10vh, 120px);
+  text-align: center;
+}
+.manifesto > p { position: relative; z-index: 2; }
+/* « Tous les jeudis midi, » sur une seule ligne : ~11em de large en Wobbly Wonky, la taille est plafonnée pour tenir */
+.manifesto .display { font-size: min(clamp(48px, 8.4vw, 96px), calc((100vw - 40px) / 11.4)); } /* 96px ≈ 1100px (largeur max du titre) / 11,4 */
+.manifesto .outline { white-space: nowrap; }
+.manifesto__lead { margin: 0 auto 28px; font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; color: var(--biscuit); }
+.manifesto__sub { margin: 28px 0 clamp(48px, 8vh, 90px); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; }
+.manifesto__sub em { font-style: normal; }
+.manifesto__end { max-width: 680px; margin: 0 auto; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.7; }
+mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par le gras seulement */
+
+.reveal { opacity: 0; translate: 0 30px; transition: opacity .8s, translate .8s cubic-bezier(.2, .8, .2, 1); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+/* ---------- Recettes : pile de cartes ---------- */
+.recipes {
+  position: relative;
+  padding: 40px 20px 0;
+}
+.recipes__title { margin-bottom: clamp(40px, 8vh, 80px); font-size: clamp(44px, 7vw, 110px); }
+
+.stack {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.stack::after { content: ""; display: block; height: 45vh; } /* la pile complète reste affichée un moment avant de partir */
+.card {
+  --side: -1;
+  position: sticky;
+  top: calc(var(--top0) + var(--i) * var(--tab));
+  /* espacement en haut : une marge basse ferait décrocher les cartes en escalier à la fin */
+  margin-top: 38vh;
+  scroll-margin-top: var(--top0); /* un lien #recette-N pose la carte pile à sa place dans la pile */
+}
+.card:first-child { margin-top: 0; }
+.card:nth-child(even) { --side: 1; }
+/* Bords irréguliers façon logo : chaque aplat uni (carte, onglet, bol, bouton) est un pseudo-élément
+   passé dans le filtre SVG #wobble de index.html ; le texte, lui, reste net. */
+.card__in {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  transform: translateX(calc(var(--side) * 90px * var(--p, 0))) rotate(calc(var(--side) * 7deg * var(--p, 0)));
+}
+.card__in::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 14px;
+  /* plus la carte est enfouie dans la pile, plus elle fonce (--depth posé par main.js) : les onglets se détachent sans trait */
+  background: color-mix(in srgb, var(--biscuit), var(--gris) calc(min(var(--depth, 0), 8) * 4.5%));
+  filter: url(#wobble);
+}
+.card__tab {
+  position: relative;
+  isolation: isolate;
+  height: var(--tab);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  color: var(--gris);
+  font-family: "Wobbly Wonky", "Arial Black", Impact, sans-serif;
+  font-size: calc(var(--tab) * .42);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.card__tab::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* bord à bord avec la carte : même origine et même filtre, donc même contour irrégulier */
+  z-index: -1;
+  border-radius: 14px 14px 0 0;
+  /* aplat jaune ; la carte recouverte perd son jaune, comme les onglets qui s'assombrissent chez Buck's */
+  background: color-mix(in srgb, var(--jaune) calc(100% - var(--dim, 0) * 100%), transparent);
+  filter: url(#wobble);
+}
+.card__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.7; /* place pour les accents, sinon rognés */ }
+.card__body {
+  height: var(--body);
+  display: grid;
+  grid-template-columns: calc(var(--body) * .6) 1fr;
+  align-items: center;
+  --gap: clamp(16px, 3vw, 32px); /* borne aussi le débordement des légumes (.bowl img) */
+  gap: var(--gap);
+  padding: 0 clamp(18px, 3vw, 32px);
+  color: var(--gris);
+}
+.card__text h3 {
+  margin: 0 0 .4em;
+  font-family: "Wobbly Wonky", "Arial Black", Impact, sans-serif;
+  font-size: clamp(20px, 2.1vw, 27px);
+  font-weight: 400;
+  line-height: 1.22; /* place pour les accents recomposés sur la 2e ligne */
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.card__text p {
+  margin: 0 0 1em;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bol vu du dessus : visuel provisoire en attendant les photos de soupe */
+.bowl { position: relative; isolation: isolate; aspect-ratio: 1; }
+/* deux disques unis (bord noir + soupe) : une seule couleur par forme, sinon le lissage du filtre floute leur frontière */
+.bowl::before, .bowl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--gris);
+  filter: url(#wobble);
+}
+.bowl::after { inset: calc(var(--body) * .035); background: var(--soup); }
+.bowl img {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  object-fit: contain; /* les légumes longs (piment, carotte) restent dans le cadre */
+  right: calc(var(--gap) * -.75); /* dépasse du bol sans entrer dans la colonne de texte */
+  bottom: -10%;
+}
+.bowl img + img { width: 55%; height: 55%; right: auto; left: -14%; bottom: -6%; } /* second légume, plus petit, en bas à gauche du bol */
+
+/* Bouton pilule en contour fin + longue flèche (modèle « CONTACT ») ; vert (--olive) sur le crème */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 22px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: var(--olive);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn::after {
+  content: "";
+  width: 30px;
+  height: 8px;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+  transition: transform .25s;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 8'%3E%3Cpath d='M29.3536 4.35355C29.5488 4.15829 29.5488 3.84171 29.3536 3.64645L26.1716 0.464466C25.9763 0.269204 25.6597 0.269204 25.4645 0.464466C25.2692 0.659728 25.2692 0.976311 25.4645 1.17157L28.2929 4L25.4645 6.82843C25.2692 7.02369 25.2692 7.34027 25.4645 7.53553C25.6597 7.7308 25.9763 7.7308 26.1716 7.53553L29.3536 4.35355ZM0 4.5H29V3.5H0V4.5Z'/%3E%3C/svg%3E");
+}
+.btn:hover::after, .card:hover .btn::after, .btn:focus-visible::after { transform: translateX(5px); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.btn--clair { color: var(--biscuit); } /* version fond sombre, comme le modèle */
+/* « Slurp » : même flèche, dessinée vers le bas et posée sous le bouton */
+.hero__cue { flex-direction: column; justify-content: center; gap: 6px; width: 92px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; } /* sans contour ; le rond reste pour le focus clavier */
+.hero__cue::after { /* tracé tourné dans le SVG, tige sur un pixel entier : sans rotation CSS, pas de trait fantôme à gauche */
+  width: 9px;
+  height: 30px;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 30'%3E%3Cpath transform='translate(8.5 0) rotate(90)' d='M29.3536 4.35355C29.5488 4.15829 29.5488 3.84171 29.3536 3.64645L26.1716 0.464466C25.9763 0.269204 25.6597 0.269204 25.4645 0.464466C25.2692 0.659728 25.2692 0.976311 25.4645 1.17157L28.2929 4L25.4645 6.82843C25.2692 7.02369 25.2692 7.34027 25.4645 7.53553C25.6597 7.7308 25.9763 7.7308 26.1716 7.53553L29.3536 4.35355ZM0 4.5H29V3.5H0V4.5Z'/%3E%3C/svg%3E");
+}
+.hero__cue:hover::after, .hero__cue:focus-visible::after { transform: translateY(5px); }
+
+/* ---------- Fenêtre recette ---------- */
+.recipe {
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--biscuit);
+  color: var(--gris);
+  overflow: auto;
+  scrollbar-width: none; /* défile toujours (molette, doigt, clavier), sans barre qui casse les coins arrondis */
+}
+.recipe::-webkit-scrollbar { display: none; } /* Safari */
+.recipe::backdrop { background: color-mix(in srgb, var(--gris) 78%, transparent); backdrop-filter: blur(4px); }
+.recipe[open] { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rise { from { opacity: 0; translate: 0 40px; } }
+.recipe__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: start;
+  gap: 16px;
+  padding: 24px clamp(20px, 4vw, 40px);
+  background: var(--jaune);
+}
+.recipe__head > div { flex: 1; }
+.recipe__head h2 { margin: 0 0 .35em; font-family: "Wobbly Wonky", "Arial Black", Impact, sans-serif; font-size: clamp(24px, 3.4vw, 36px); font-weight: 400; line-height: 1.22; letter-spacing: .01em; text-transform: uppercase; } /* 1.22 : place pour les accents recomposés */
+.recipe__head p { margin: 0; font-size: 16px; line-height: 1.4; }
+.recipe__close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gris);
+  color: var(--biscuit);
+  font-size: 22px;
+  cursor: pointer;
+}
+.recipe__close:focus-visible { outline: 3px solid var(--gris); outline-offset: 2px; }
+.recipe__content { padding: clamp(20px, 4vw, 40px); }
+.recipe__cols {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: clamp(24px, 4vw, 48px);
+}
+.recipe h4 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.recipe ul, .recipe ol { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; }
+.recipe ul li { padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--gris) 12%, transparent); }
+.recipe ol { counter-reset: step; }
+.recipe ol li { counter-increment: step; position: relative; padding: 0 0 18px 44px; }
+.recipe ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -.05em;
+  width: 30px;
+  text-align: center;
+  font-family: "Wobbly Wonky", "Arial Black", Impact, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--olive);
+}
+.tip {
+  position: relative;
+  isolation: isolate;
+  margin-top: 28px;
+  padding: 22px 26px;
+  color: var(--biscuit);
+}
+.tip::before { /* aplat vert à bord irrégulier, même filtre que les cartes ; le texte reste net */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 14px;
+  background: var(--olive);
+  filter: url(#wobble);
+}
+.tip h4 { color: var(--biscuit); }
+.tip p { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* ---------- Accents recomposés par main.js ----------
+   Lettre de base + accent tiré des glyphes ` ^ . , de la police, réduit et posé au-dessus des capitales
+   (hauteur de capitale ≈ .70em). Le pseudo-élément a la même ligne de base que la lettre (ascendante .75em). */
+.acc { position: relative; }
+.acc::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  line-height: 1;
+  transform-origin: 50% 75%;
+}
+.acc--grave::after   { content: "`"; transform: translate(-50%, -.49em) scale(.65); }
+.acc--aigu::after    { content: "`"; transform: translate(-50%, -.49em) scale(-.65, .65); } /* grave retourné */
+.acc--circ::after    { content: "^"; transform: translate(-50%, -.62em) scale(.5); }
+.acc--trema::after   { content: ".."; transform: translate(-50%, -.76em) scale(.8); }
+.acc--cedille::after { content: ","; transform: translate(-50%, .17em) scale(.8); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Pied de page ---------- */
+.foot {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 60px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--biscuit);
+}
+.foot p:first-child { font-size: clamp(22px, 3vw, 36px); font-weight: 800; color: var(--rose); margin-bottom: .4em; }
+.foot a { color: inherit; }
+.foot__brand { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; letter-spacing: .08em; }
+
+/* Photos latérales : plus la place à côté du texte sous 900px */
+@media (max-width: 900px) { .ph--left, .ph--right { display: none; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .veg { width: calc(var(--w) * 1.9); }
+  .veg--near { z-index: 1; } /* sur petit écran, le logo et le texte restent devant */
+  .recipes .veg, .manifesto .veg--far, .veg--desktop { display: none; } /* veg--desktop : collés au logo, qui prend presque toute la largeur */
+  .ph--wide { width: 100%; }
+  .card__body { grid-template-columns: 72px 1fr; align-items: center; }
+  .card__in { transform: translateX(calc(var(--side) * 30px * var(--p, 0))) rotate(calc(var(--side) * 5deg * var(--p, 0))); }
+  .recipe__cols { grid-template-columns: 1fr; }
+  .btn { gap: 10px; padding: 9px 16px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; translate: none; }
+}
