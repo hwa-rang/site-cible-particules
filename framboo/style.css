@@ -1,4 +1,4 @@
-/* Les soupes de Framboo — palette CIBLE + jaune du logo */
+/* Les soupes de Framboo — palette noir, rose, vert, jaune, crème (les illustrations gardent leurs couleurs) */
 /* Police des titres. Ses lettres accentuées (À Ç É È Ê Ô…), « » et … sont vides dans ce fichier :
    main.js recompose les accents des titres (.acc) ; unicode-range envoie tout autre caractère absent
    vers la police de secours, plutôt que d'afficher un blanc. */
@@ -9,11 +9,11 @@
   unicode-range: U+0020-007E, U+0152-0153, U+2018-2019;
 }
 :root {
-  --gris: #191A1E;
-  --olive: #656839; /* sur fonds clairs (biscuit, jaune) */
-  --rose: #F374AE; /* sur fond sombre (gris) */
-  --biscuit: #F4E8DB;
-  --jaune: #FFFF00; /* jaune de logo-boo.svg */
+  --gris: #121416; /* fond du site et texte foncé */
+  --olive: #35523E; /* vert : texte et aplats sur fond crème */
+  --rose: #F374AE; /* sur fond sombre : contour des grands titres, « Bon appétit ! » */
+  --biscuit: #F1DABF; /* crème : surfaces claires, titres et paragraphes sur fond foncé */
+  --jaune: #E6AF2E; /* onglets et bandeau des recettes (texte foncé dessus), comme le logo */
 
   /* pile de cartes : tout dépend de la hauteur d'écran pour que les 9 tiennent */
   --tab: clamp(32px, 5.2vh, 46px);
@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
   line-height: 1.4;
 }
-.ph { display: block; height: auto; object-fit: cover; background: #fff; border-radius: 12px; box-shadow: 0 20px 40px rgba(25, 26, 30, .12); }
+.ph { display: block; height: auto; object-fit: cover; background: #fff; border-radius: 12px; box-shadow: 0 20px 40px color-mix(in srgb, var(--gris) 12%, transparent); }
 .ph--wide { width: min(720px, 56vw); aspect-ratio: 3 / 2; margin: 0 auto; }
 .ph--left, .ph--right { position: absolute; width: 16vw; aspect-ratio: 2 / 3; transform: translateY(var(--py, 0px)); }
 .ph--left { left: -3vw; top: 36%; }
@@ -141,7 +141,7 @@ img { display: block; max-width: 100%; }
 /* « Tous les jeudis midi, » sur une seule ligne : ~11em de large en Wobbly Wonky, la taille est plafonnée pour tenir */
 .manifesto .display { font-size: min(clamp(48px, 8.4vw, 96px), calc((100vw - 40px) / 11.4)); } /* 96px ≈ 1100px (largeur max du titre) / 11,4 */
 .manifesto .outline { white-space: nowrap; }
-.manifesto__lead { margin: 0 auto 28px; font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; color: var(--rose); }
+.manifesto__lead { margin: 0 auto 28px; font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; color: var(--biscuit); }
 .manifesto__sub { margin: 28px 0 clamp(48px, 8vh, 90px); font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; }
 .manifesto__sub em { font-style: normal; }
 .manifesto__end { max-width: 680px; margin: 0 auto; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.7; }
@@ -216,7 +216,6 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   background: color-mix(in srgb, var(--jaune) calc(100% - var(--dim, 0) * 100%), transparent);
   filter: url(#wobble);
 }
-.card__num { color: var(--olive); }
 .card__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.7; /* place pour les accents, sinon rognés */ }
 .card__body {
   height: var(--body);
@@ -269,7 +268,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   bottom: -10%;
 }
 
-/* Bouton pilule en contour fin + longue flèche (modèle « CONTACT ») ; olive car le jaune est illisible sur le biscuit */
+/* Bouton pilule en contour fin + longue flèche (modèle « CONTACT ») ; vert (--olive) sur le crème */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -300,7 +299,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
 }
 .btn:hover::after, .card:hover .btn::after, .btn:focus-visible::after { transform: translateX(5px); }
 .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.btn--jaune { color: var(--jaune); } /* version fond sombre, comme le modèle */
+.btn--clair { color: var(--biscuit); } /* version fond sombre, comme le modèle */
 /* « Slurp » : même flèche, dessinée vers le bas et posée sous le bouton */
 .hero__cue { flex-direction: column; justify-content: center; gap: 6px; width: 92px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; } /* sans contour ; le rond reste pour le focus clavier */
 .hero__cue::after { /* tracé tourné dans le SVG, tige sur un pixel entier : sans rotation CSS, pas de trait fantôme à gauche */
@@ -323,7 +322,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   scrollbar-width: none; /* défile toujours (molette, doigt, clavier), sans barre qui casse les coins arrondis */
 }
 .recipe::-webkit-scrollbar { display: none; } /* Safari */
-.recipe::backdrop { background: rgba(25, 26, 30, .78); backdrop-filter: blur(4px); }
+.recipe::backdrop { background: color-mix(in srgb, var(--gris) 78%, transparent); backdrop-filter: blur(4px); }
 .recipe[open] { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
 @keyframes rise { from { opacity: 0; translate: 0 40px; } }
 .recipe__head {
@@ -350,7 +349,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   font-size: 22px;
   cursor: pointer;
 }
-.recipe__close:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
+.recipe__close:focus-visible { outline: 3px solid var(--gris); outline-offset: 2px; }
 .recipe__content { padding: clamp(20px, 4vw, 40px); }
 .recipe__cols {
   display: grid;
@@ -366,7 +365,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   color: var(--olive);
 }
 .recipe ul, .recipe ol { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; }
-.recipe ul li { padding: 7px 0; border-bottom: 1px solid rgba(25, 26, 30, .12); }
+.recipe ul li { padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--gris) 12%, transparent); }
 .recipe ol { counter-reset: step; }
 .recipe ol li { counter-increment: step; position: relative; padding: 0 0 18px 44px; }
 .recipe ol li::before {
@@ -397,7 +396,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   background: var(--olive);
   filter: url(#wobble);
 }
-.tip h4 { color: var(--jaune); }
+.tip h4 { color: var(--biscuit); }
 .tip p { margin: 0; font-size: 16px; line-height: 1.5; }
 
 /* ---------- Accents recomposés par main.js ----------
@@ -425,7 +424,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   padding: 0 20px 60px;
   text-align: center;
   font-size: 14px;
-  color: var(--rose);
+  color: var(--biscuit);
 }
 .foot p:first-child { font-size: clamp(22px, 3vw, 36px); font-weight: 800; color: var(--rose); margin-bottom: .4em; }
 .foot a { color: inherit; }
