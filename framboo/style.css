@@ -300,10 +300,14 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
 .btn:hover::after, .card:hover .btn::after, .btn:focus-visible::after { transform: translateX(5px); }
 .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .btn--jaune { color: var(--jaune); } /* version fond sombre, comme le modèle */
-/* « Slurp » : même flèche, tournée vers le bas et posée sous le bouton */
+/* « Slurp » : même flèche, dessinée vers le bas et posée sous le bouton */
 .hero__cue { flex-direction: column; justify-content: center; gap: 6px; width: 92px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; } /* sans contour ; le rond reste pour le focus clavier */
-.hero__cue::after { margin-block: 11px; transform: rotate(90deg); } /* flèche 30×8 tournée : la marge rend les 30px de haut */
-.hero__cue:hover::after, .hero__cue:focus-visible::after { transform: translateY(5px) rotate(90deg); }
+.hero__cue::after { /* tracé tourné dans le SVG, tige sur un pixel entier : sans rotation CSS, pas de trait fantôme à gauche */
+  width: 9px;
+  height: 30px;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 30'%3E%3Cpath transform='translate(8.5 0) rotate(90)' d='M29.3536 4.35355C29.5488 4.15829 29.5488 3.84171 29.3536 3.64645L26.1716 0.464466C25.9763 0.269204 25.6597 0.269204 25.4645 0.464466C25.2692 0.659728 25.2692 0.976311 25.4645 1.17157L28.2929 4L25.4645 6.82843C25.2692 7.02369 25.2692 7.34027 25.4645 7.53553C25.6597 7.7308 25.9763 7.7308 26.1716 7.53553L29.3536 4.35355ZM0 4.5H29V3.5H0V4.5Z'/%3E%3C/svg%3E");
+}
+.hero__cue:hover::after, .hero__cue:focus-visible::after { transform: translateY(5px); }
 
 /* ---------- Fenêtre recette ---------- */
 .recipe {
