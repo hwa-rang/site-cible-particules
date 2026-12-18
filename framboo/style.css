@@ -267,6 +267,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   right: calc(var(--gap) * -.75); /* dépasse du bol sans entrer dans la colonne de texte */
   bottom: -10%;
 }
+.bowl img + img { width: 55%; height: 55%; right: auto; left: -14%; bottom: -6%; } /* second légume, plus petit, en bas à gauche du bol */
 
 /* Bouton pilule en contour fin + longue flèche (modèle « CONTACT ») ; vert (--olive) sur le crème */
 .btn {
