@@ -221,7 +221,7 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
 .card__body {
   height: var(--body);
   display: grid;
-  grid-template-columns: calc(var(--body) * .72) 1fr;
+  grid-template-columns: calc(var(--body) * .6) 1fr;
   align-items: center;
   --gap: clamp(16px, 3vw, 32px); /* borne aussi le débordement des légumes (.bowl img) */
   gap: var(--gap);
@@ -262,8 +262,8 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
 .bowl::after { inset: calc(var(--body) * .035); background: var(--soup); }
 .bowl img {
   position: absolute;
-  width: 52%;
-  height: 52%;
+  width: 80%;
+  height: 80%;
   object-fit: contain; /* les légumes longs (piment, carotte) restent dans le cadre */
   right: calc(var(--gap) * -.75); /* dépasse du bol sans entrer dans la colonne de texte */
   bottom: -10%;
@@ -440,9 +440,8 @@ mark { background: none; color: inherit; font-weight: 800; } /* mis en avant par
   .veg--near { z-index: 1; } /* sur petit écran, le logo et le texte restent devant */
   .recipes .veg, .manifesto .veg--far, .veg--desktop { display: none; } /* veg--desktop : collés au logo, qui prend presque toute la largeur */
   .ph--wide { width: 100%; }
-  .card__body { grid-template-columns: 86px 1fr; align-items: center; }
+  .card__body { grid-template-columns: 72px 1fr; align-items: center; }
   .card__in { transform: translateX(calc(var(--side) * 30px * var(--p, 0))) rotate(calc(var(--side) * 5deg * var(--p, 0))); }
-  .bowl img { width: 60%; }
   .recipe__cols { grid-template-columns: 1fr; }
   .btn { gap: 10px; padding: 9px 16px; font-size: 13px; }
 }
