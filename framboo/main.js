@@ -69,7 +69,7 @@ function composeAccents(el) {
     node.replaceWith(sr, shown);
   }
 }
-document.querySelectorAll(".display, .card__label, .card__text h3").forEach(composeAccents);
+document.querySelectorAll(".display, .card__label, .card__text h3, .manifesto__end").forEach(composeAccents);
 
 // Fenêtre recette : on recopie le contenu caché de la carte cliquée
 const dialog = document.querySelector(".recipe");
