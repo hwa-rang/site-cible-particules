@@ -250,8 +250,10 @@ img { display: block; max-width: 100%; }
   --side: -1;
   position: sticky;
   top: calc(var(--top0) + var(--i) * var(--tab));
-  /* espacement en haut : une marge basse ferait décrocher les cartes en escalier à la fin */
-  margin-top: 38vh;
+  /* toutes les cartes finissent au même niveau (celui de la 09) : la pile part d'un bloc,
+     sans que la 09 glisse sur la 08 en fin de page. Écart entre deux cartes inchangé (38vh). */
+  padding-bottom: calc((8 - var(--i)) * var(--tab));
+  margin-top: calc(38vh - (9 - var(--i)) * var(--tab));
   scroll-margin-top: var(--top0); /* un lien #recette-N pose la carte pile à sa place dans la pile */
 }
 .card:first-child { margin-top: 0; }
